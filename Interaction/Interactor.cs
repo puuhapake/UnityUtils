@@ -16,6 +16,7 @@ public class Interactor : MonoBehaviour
     [SerializeField] private LayerMask ignoreRaycast = 4;
 
     [SerializeField] private TextMeshProUGUI interactText = default;
+    [SerializeField] private InputActionReference defaultInputAction = default;
 
     private void Update()
     {
@@ -33,8 +34,8 @@ public class Interactor : MonoBehaviour
             return;
         }
 
-        var interactions = interactable.Interactions();
-        if (interactions == null || interactions.Count == 0)
+        var allOptions = interactable.Interactions();
+        if (allOptions == null || allOptions.Count == 0)
         {
             ClearPrompt();
             return;
@@ -45,26 +46,22 @@ public class Interactor : MonoBehaviour
 
         List<Interaction> options = new();
         
-        foreach (var opt in interactions)
+        foreach (var option in allOptions)
         {
-            if (!opt.canInteract || opt.action == null)
+            if (!option.canInteract || option.action == null)
             {
                 continue;
             }
 
-            float range = float.IsNaN(opt.range) ? defaultRange : opt.range;
+            float range = float.IsNaN(option.range) || option.range <= 0 ? defaultRange : option.range;
 
             if (distance > range)
             {
                 continue;
             }
 
-            options.Add(opt);
-
-            string binding = GetBindingString(opt.action.action);
-            string prompt = opt.prompt;
-
-            sb.AppendLine(prompt.Replace("{key}", $"[{binding}]"));
+            options.Add(option);
+            sb.AppendLine(InputPrompt.Formatter.Format(option.prompt, option.action));
         }
 
         if (interactText != null)
@@ -107,27 +104,5 @@ public class Interactor : MonoBehaviour
         {
             interactText.text = string.Empty;
         }
-    }
-
-    private string GetBindingString(InputAction action)
-    {
-        string group = null;
-        if (Gamepad.current != null)
-        {
-            group = "Gamepad";
-        }
-        /* else if (.. etc) */
-        else if (Keyboard.current != null || Mouse.current != null)
-        {
-            group = "Keyboard";
-        }
-
-        string display = action.GetBindingDisplayString(group: group);
-        if (string.IsNullOrEmpty(display))
-        {
-            display = action.GetBindingDisplayString();
-        }
-
-        return display;
     }
 }
