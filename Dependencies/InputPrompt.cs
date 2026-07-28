@@ -1,16 +1,14 @@
-using UnityEngine;
 using UnityEngine.InputSystem;
 
-
-/// <summary>
-/// 
-/// </summary>
 
 public interface IInputPromptFormatter
 {
     string Format(string prompt, InputActionReference action);
 }
 
+/// <summary>
+/// Shared abstraction class for managing input prompt styling to integrate with an external system.
+/// </summary>
 public static class InputPrompt
 {
     private static IInputPromptFormatter formatter;
@@ -20,6 +18,9 @@ public static class InputPrompt
         set => formatter = value;
     }
 
+    /// <summary>
+    /// If no input glyph system is used, replaces {key} with [BindingDisplayString] in prompt text.
+    /// </summary>
     private class Fallback : IInputPromptFormatter
     {
         public static readonly Fallback Instance = new();
@@ -35,6 +36,10 @@ public static class InputPrompt
             return prompt.Replace("{key}", binding);
         }
 
+        /// <summary>
+        /// Gets the binding display string (e.g. LMB for Mouse LeftClick) associated with an InputAction.
+        /// </summary><remarks>
+        /// If a gamepad is connected, its string will be used. Otherwise displays keyboard/mouse.</remarks>
         private static string GetBindingDisplayString(InputAction action)
         {
             string group = null;

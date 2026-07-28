@@ -42,43 +42,43 @@ public class Interactor : MonoBehaviour
         }
 
         float distance = hit.distance;
+        bool validOptionExists = false;
+        
         StringBuilder sb = new();
-
-        List<Interaction> options = new();
         
         foreach (var option in allOptions)
         {
-            if (!option.canInteract || option.action == null)
+            if (!IsValidOption(option, distance, out var action))
             {
                 continue;
             }
 
-            float range = float.IsNaN(option.range) || option.range <= 0 ? defaultRange : option.range;
+            validOptionExists = true;
+            sb.AppendLine(InputPrompt.Formatter.Format(option.prompt, action));
+        }
 
-            if (distance > range)
+        if (!validOptionExists)
+        {
+            if (interactText != null)
             {
-                continue;
+                interactText.text = string.Empty;
             }
-
-            options.Add(option);
-            sb.AppendLine(InputPrompt.Formatter.Format(option.prompt, option.action));
+            return;
         }
 
         if (interactText != null)
         {
-            if (options.Count > 0)
-            {
-                interactText.text = sb.ToString().TrimEnd('\n', '\r');
-            }
-            else
-            {
-                interactText.text = string.Empty;
-            }
+            interactText.text = sb.ToString().TrimEnd('\n', '\r');
         }
 
-        foreach (var option in options)
+        foreach (var option in allOptions)
         {
-            InputAction action = option.action.action;
+            if (!IsValidOption(option, distance, out var _action))
+            {
+                continue;
+            }
+
+            InputAction action = _action.action;
             if (option.isContinuous)
             {
                 if (action.ReadValue<float>() > 0f)
@@ -104,5 +104,29 @@ public class Interactor : MonoBehaviour
         {
             interactText.text = string.Empty;
         }
+    }
+
+    private bool IsValidOption(Interaction option, float distance, out InputActionReference action)
+    {
+        action = null;
+
+        if (!option.canInteract)
+        {
+            return false;
+        }
+
+        float range = defaultRange;
+        if (option.overrideRange && option.range > 0f)
+        {
+            range = option.range;
+        }
+
+        if (distance > range)
+        {
+            return false;
+        }
+
+        action = option.action ?? defaultInputAction;
+        return action != null;
     }
 }

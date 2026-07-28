@@ -1,5 +1,4 @@
-﻿using UnityEngine;
-using UnityEngine.Events;
+﻿using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 using System;
@@ -7,12 +6,13 @@ using System.Collections.Generic;
 
 
 /// <summary>
-/// 
+/// Describes an interaction. Leave fields blank for defaults.
 /// </summary>
 [Serializable]
 public class Interaction
 {
     public InputActionReference action;
+    public bool overrideRange = false;
     public float range = float.NaN;
     public string prompt = string.Empty;
 
