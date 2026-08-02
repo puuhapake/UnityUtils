@@ -6,7 +6,7 @@ using UnityEditor;
 /// 
 /// </summary>
 [CustomEditor(typeof(BasicInteractable))]
-public class EDrawer_BasicInteractable : Editor
+public class Editor_BasicInteractable : Editor
 {
     private SerializedProperty p_canInteract;
     private SerializedProperty p_action;

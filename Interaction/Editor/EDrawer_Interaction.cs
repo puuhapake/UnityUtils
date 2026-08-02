@@ -18,13 +18,10 @@ public class EDrawer_Interaction : PropertyDrawer
         height += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
         height += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
         height += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
-        height += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
 
         SerializedProperty eventsProp = property.FindPropertyRelative("events");
         height += EditorGUI.GetPropertyHeight(eventsProp, true);
         height += EditorGUIUtility.standardVerticalSpacing;
-
-        height += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
 
         return height;
     }
@@ -92,10 +89,6 @@ public class EDrawer_Interaction : PropertyDrawer
             EditorGUI.PropertyField(floatRect, rangeProp, GUIContent.none);
             GUI.enabled = wasEnabled;
 
-            y += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
-
-            SerializedProperty promptProp = property.FindPropertyRelative("prompt");
-            EditorGUI.PropertyField(new Rect(x, y, width, EditorGUIUtility.singleLineHeight), promptProp);
             y += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
 
             SerializedProperty continuousProp = property.FindPropertyRelative("isContinuous");
