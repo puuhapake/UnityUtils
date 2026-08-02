@@ -35,18 +35,22 @@ public class BasicInteractable : MonoBehaviour, IInteractable
         interaction.action = action;
         interaction.overrideRange = overrideRange;
         interaction.range = range;
-        interaction.prompt = prompt;
+
         interaction.isContinuous = isContinuous;
         interaction.canInteract = canInteract;
 
         if (interaction.events.Count == 0)
         {
-            interaction.events.Add(onInteract);
+            interaction.events.Add(new Interaction.InteractionEvent());
         }
-        else
+        else if (interaction.events.Count > 1)
         {
-            interaction.events[0] = onInteract;
+            interaction.events.RemoveRange(1, interaction.events.Count - 1);
         }
+
+        var e = interaction.events[0];
+        e.prompt = prompt;
+        e.onInteract = onInteract;
 
         return list;
     }

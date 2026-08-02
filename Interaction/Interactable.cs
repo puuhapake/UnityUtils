@@ -29,6 +29,17 @@ public class Interactable : MonoBehaviour, IInteractable
         {
             return;
         }
+
         interactions[index].canInteract = value;
+    }
+
+    public void InteractAt(int index)
+    {
+        if (index < 0 || index >= interactions.Count)
+        {
+            return;
+        }
+
+        interactions[index]?.Invoke();
     }
 }

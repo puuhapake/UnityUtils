@@ -14,15 +14,23 @@ public class Interaction
     public InputActionReference action;
     public bool overrideRange = false;
     public float range = float.NaN;
-    public string prompt = string.Empty;
 
     public bool isContinuous;
     public bool canInteract = true;
 
-    public List<UnityEvent> events = new();
+    public List<InteractionEvent> events = new();
 
     [NonSerialized]
     private int index = 0;
+
+    public string Prompt()
+    {
+        if (events == null || events.Count == 0 || index >= events.Count)
+        {
+            return string.Empty;
+        }
+        return events[index].prompt;
+    }
 
     public void Invoke()
     {
@@ -31,11 +39,18 @@ public class Interaction
             return;
         }
 
-        events[index]?.Invoke();
+        events[index]?.onInteract?.Invoke();
 
         if (events.Count > 1)
         {
             index = (index + 1) % events.Count;
         }
+    }
+
+    [Serializable]
+    public class InteractionEvent
+    {
+        public string prompt = string.Empty;
+        public UnityEvent onInteract = new();
     }
 }

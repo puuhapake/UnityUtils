@@ -18,6 +18,8 @@ public class Interactor : MonoBehaviour
     [SerializeField] private TextMeshProUGUI interactText = default;
     [SerializeField] private InputActionReference defaultInputAction = default;
 
+    private readonly StringBuilder sb = new();
+
     private void Update()
     {
         if (!Physics.Raycast(transform.position, transform.forward,
@@ -43,9 +45,9 @@ public class Interactor : MonoBehaviour
 
         float distance = hit.distance;
         bool validOptionExists = false;
-        
-        StringBuilder sb = new();
-        
+
+        sb.Clear();
+
         foreach (var option in allOptions)
         {
             if (!IsValidOption(option, distance, out var action))
@@ -54,7 +56,7 @@ public class Interactor : MonoBehaviour
             }
 
             validOptionExists = true;
-            sb.AppendLine(InputPrompt.Formatter.Format(option.prompt, action));
+            sb.AppendLine(InputPrompt.Formatter.Format(option.Prompt(), action));
         }
 
         if (!validOptionExists)
