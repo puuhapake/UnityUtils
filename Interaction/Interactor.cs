@@ -20,19 +20,27 @@ public class Interactor : MonoBehaviour
 
     private readonly StringBuilder sb = new();
 
+    private Focusable prevFocus;
+
+
     private void Update()
     {
         if (!Physics.Raycast(transform.position, transform.forward,
             out RaycastHit hit, maximumRange, ~ignoreRaycast))
         {
             ClearPrompt();
+            ClearFocus();
             return;
         }
+
+        float distance = hit.distance;
+        UpdateFocus(hit, distance);
 
         if (!hit.collider.TryGetComponent(out IInteractable interactable) 
             || !interactable.CanInteract)
         {
             ClearPrompt();
+            ClearFocus();
             return;
         }
 
@@ -43,7 +51,6 @@ public class Interactor : MonoBehaviour
             return;
         }
 
-        float distance = hit.distance;
         bool validOptionExists = false;
 
         sb.Clear();
@@ -106,6 +113,40 @@ public class Interactor : MonoBehaviour
         {
             interactText.text = string.Empty;
         }
+    }
+
+    private void ClearFocus()
+    {
+        if (prevFocus != null)
+        {
+            prevFocus.onFocusExit?.Invoke();
+            prevFocus = null;
+        }
+    }
+
+    private void UpdateFocus(RaycastHit hit, float distance)
+    {
+        if (hit.collider.TryGetComponent(out Focusable focusable))
+        {
+            float range = focusable.overrideRange && focusable.range > 0f ? focusable.range : defaultRange;
+
+            if (distance <= range && distance <= maximumRange)
+            {
+                if (focusable != prevFocus)
+                {
+                    if (prevFocus != null)
+                    {
+                        prevFocus.onFocusExit?.Invoke();
+                    }
+
+                    focusable.onFocusEnter?.Invoke();
+                    prevFocus = focusable;
+                }
+                return;
+            }
+        }
+
+        ClearFocus();
     }
 
     private bool IsValidOption(Interaction option, float distance, out InputActionReference action)
