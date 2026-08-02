@@ -11,11 +11,11 @@ public interface IInputPromptFormatter
 /// </summary>
 public static class InputPrompt
 {
-    private static IInputPromptFormatter formatter;
+    private static IInputPromptFormatter formatter = Fallback.Instance;
     public static IInputPromptFormatter Formatter
     {
         get => formatter;
-        set => formatter = value;
+        set => formatter = value ?? Fallback.Instance;
     }
 
     /// <summary>
@@ -27,13 +27,18 @@ public static class InputPrompt
         
         public string Format(string prompt, InputActionReference action)
         {
-            if (string.IsNullOrEmpty(prompt) || action == null || !prompt.Contains("{key}"))
+            if (string.IsNullOrEmpty(prompt) || action == null)
             {
                 return prompt;
             }
 
-            string binding = GetBindingDisplayString(action.action);
-            return prompt.Replace("{key}", binding);
+            if (prompt.Contains("{key}"))
+            {
+                string binding = GetBindingDisplayString(action.action);
+                return prompt.Replace("{key}", $"[{binding}]");                
+            }
+
+            return prompt;
         }
 
         /// <summary>
