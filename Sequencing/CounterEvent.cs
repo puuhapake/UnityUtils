@@ -26,7 +26,7 @@ public class CounterEvent : MonoBehaviour
     {
         value += delta;
 
-        if (value >= targetValue)
+        if (value == targetValue)
         {
             onCompleted?.Invoke();
         }

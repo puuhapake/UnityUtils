@@ -21,6 +21,8 @@ public class BasicInteractable : MonoBehaviour, IInteractable
 
     bool IInteractable.CanInteract => canInteract;
 
+    public void CanInteract(bool enable) => canInteract = enable;
+
     public IList<Interaction> Interactions()
     {
         if (interaction == null)
