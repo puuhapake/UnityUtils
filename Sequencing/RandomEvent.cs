@@ -49,6 +49,6 @@ public class RandomEvent : MonoBehaviour
             }
         }
 
-        Debug.LogError($"RandomEvent.cs {name} failed to select any event.");
+        Log.Error(this, "Failed to select any event.");
     }
 }

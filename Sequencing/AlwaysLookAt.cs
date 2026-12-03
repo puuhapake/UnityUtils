@@ -21,6 +21,11 @@ public class AlwaysLookAt : MonoBehaviour
             return;
         }
 
+        if (target == null)
+        {
+            Log.Warn(this, "No target found.");
+        }
+
         Vector3 direction = target.position - transform.position;
         direction.y = 0f;
 

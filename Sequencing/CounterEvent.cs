@@ -12,12 +12,21 @@ public class CounterEvent : MonoBehaviour
     public UnityEvent onCompleted;
 
     private int value = 0;
+    private bool completed = false;
+
+    public int Value => value;
+    public bool IsComplete => completed;
+
     public void TargetValue(int value) => targetValue = value;
 
     public void Increment() => UpdateValue(1);
     public void Decrement() => UpdateValue(-1);
 
-    public void ResetValue() => UpdateValue(-value);
+    public void ResetValue()
+    {
+        value = 0;
+        completed = false;
+    }
 
     public void Add(int value) => UpdateValue(value);
     public void Subtract(int value) => UpdateValue(-value);
@@ -26,8 +35,14 @@ public class CounterEvent : MonoBehaviour
     {
         value += delta;
 
-        if (value == targetValue)
+        if (completed)
         {
+            return;
+        }
+
+        if (value >= targetValue)
+        {
+            completed = true;
             onCompleted?.Invoke();
         }
     }

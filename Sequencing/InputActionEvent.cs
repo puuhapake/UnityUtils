@@ -21,6 +21,12 @@ public class InputActionEvent : MonoBehaviour
 
     private void OnEnable()
     {
+        if (inputAction == null)
+        {
+            Log.Error(this, $"OnEnable event failure: input action is null.", Log.Level.Critical);
+            return;
+        }
+
         inputAction.action.performed += Action_performed;
         inputAction.action.canceled += Action_canceled;
         inputAction.action.started += Action_started;
@@ -28,6 +34,11 @@ public class InputActionEvent : MonoBehaviour
 
     private void OnDisable()
     {
+        if (inputAction == null)
+        {
+            return;
+        }
+
         inputAction.action.performed -= Action_performed;
         inputAction.action.canceled -= Action_canceled;
         inputAction.action.started -= Action_started;

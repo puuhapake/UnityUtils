@@ -22,6 +22,8 @@ public class EventSequencer : MonoBehaviour
     [SerializeField] private DelayedEvent[] events;
     [SerializeField] private bool autoStart;
 
+    private Coroutine sequence;
+
     private void OnEnable()
     {
         if (autoStart)
@@ -30,9 +32,49 @@ public class EventSequencer : MonoBehaviour
         }
     }
 
-    public void StartSequence() => StartCoroutine(InvokeEvents());
+    private void OnDisable()
+    {
+        StopSequence();
+    }
+
+    public void StartUnlessActive()
+    {
+        if (sequence != null)
+        {
+            return;
+        }
+
+        StartSequence();
+    }
+
+    public void StartSequence()
+    {
+        StopSequence();
+        sequence = StartCoroutine(InvokeEvents());
+    }
+
+    public void StopSequence()
+    {
+        if (sequence == null)
+        {
+            Log.Message(this, $"Sequence already active");
+            return;
+        }
+
+        StopCoroutine(sequence);
+        sequence = null;
+    }
+
     private IEnumerator InvokeEvents()
     {
+        if (events == null)
+        {
+            Log.Warn(this, $"No events defined.", Log.Level.Critical);
+
+            sequence = null;
+            yield break;
+        }
+
         foreach (var ev in events)
         {
             if (ev.realTime)
@@ -46,5 +88,7 @@ public class EventSequencer : MonoBehaviour
 
             ev.onInvoke?.Invoke();
         }
+
+        sequence = null;
     }
 }

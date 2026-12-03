@@ -56,11 +56,11 @@ public class TaskManager : MonoBehaviour
 
         if (!groups[CurrentGroupIndex].Contains(task))
         {
-            Debug.LogWarning($"Task {task.name} is inactive, omitting...");
+            Log.Warn(this, $"Task {task.name} is inactive.");
             return;
         }
 
-        Log.Message($"Completed task on {task.name}: {task.Objective}");
+        Log.Message(message: $"({task.name}) Completed {task.Objective}");
         task.SetComplete();
         UpdateUI();
 
@@ -136,7 +136,7 @@ public class TaskManager : MonoBehaviour
             }
         }
 
-        Debug.Log("No more tasks found.");
+        Log.Message(this, "No more tasks found.");
         CurrentGroupIndex = -1;
         UpdateUI();
     }

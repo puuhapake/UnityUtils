@@ -10,7 +10,7 @@ public class AudioSourceTWiener : TWiener
     {
         if (!obj.TryGetComponent(out AudioSource src))
         {
-            Debug.LogWarning($"AudioSource TWiener {obj.name} has no AudioSource component.");
+            Log.Warn(this, $"{obj.name} is missing an AudioSource component.");
             return;
         }
 

@@ -10,39 +10,50 @@ public static class Log
     public enum Level
     {
         None,
-        Less,
+        Critical,
         Normal,
         Verbose
     }
 
     public static Level CurrentLevel = Level.Normal;
 
-    public static void Error(string message, Level level = Level.Normal)
+    public static void Error(Object t = null, string message = "", Level level = Level.Normal)
     {
-        Message(message, level, LogType.Error);
+        Message(t, message, level, LogType.Error);
     }
     
-    public static void Warn(string message, Level level = Level.Normal)
+    public static void Warn(Object t = null, string message = "", Level level = Level.Normal)
     {
-        Message(message, level, LogType.Warning);
+        Message(t, message, level, LogType.Warning);
     }
 
-    public static void Assert(string message, Level level = Level.Normal)
+    public static void Assert(Object t = null, string message = "", Level level = Level.Normal)
     {
-        Message(message, level, LogType.Assert);
+        Message(t, message, level, LogType.Assert);
     }
 
-    public static void Message(string message, Level level = Level.Normal, LogType type = LogType.Log)
+    private static string GetPrefix(Object t, string message)
+    {
+        if (t == null)
+        {
+            return message;
+        }
+
+        return $"{t.GetType().Name} on {t.name}: {message}";
+    }
+
+    public static void Message(Object t = null, string message = "", Level level = Level.Normal, LogType type = LogType.Log)
     {
         if (CurrentLevel == Level.None || level > CurrentLevel)
         {
             return;
         }
 
+        message = GetPrefix(t, message);
         DebugMessage(message, type);
     }
 
-    public static void Message(string brief, string verbose, LogType type)
+    public static void Message(Object t, string brief, string verbose, LogType type = LogType.Log)
     {
         if (CurrentLevel == Level.None)
         {
@@ -52,6 +63,7 @@ public static class Log
         bool isVerbose = CurrentLevel == Level.Verbose;
         string message = isVerbose ? verbose : brief;
 
+        message = GetPrefix(t, message);
         DebugMessage(message, type);
     }
 

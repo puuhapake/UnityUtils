@@ -10,18 +10,36 @@ public class AccumulatorEvent : MonoBehaviour
 
     [Space]
     public UnityEvent onCompleted;
-    public UnityEvent<float> onValueChanged;
+    public UnityEvent<float> onProgressChanged;
 
     private float value = 0f;
     private bool active = false;
+    private bool completed = false;
 
     public float Value => value;
+    public bool IsComplete => completed;
     public float Progress => targetValue > 0f
-        ? value / targetValue
+        ? Mathf.Clamp01(value / targetValue)
         : 0f;
 
-    public void TargetValue(float value) => targetValue = Mathf.Max(0f, value);
-    
+    public void TargetValue(float value)
+    {
+        targetValue = Mathf.Max(0f, value);
+
+        if (this.value < targetValue)
+        {
+            completed = false;
+        }
+    }
+
+    public void ResetValue()
+    {
+        value = 0f;
+        active = false;
+        completed = false;
+        onProgressChanged?.Invoke(Progress);
+    }
+
     private void Update()
     {
         if (active)
@@ -36,7 +54,7 @@ public class AccumulatorEvent : MonoBehaviour
         {
             value -= delta * decayRate;
             value = Mathf.Max(0f, value);
-            onValueChanged?.Invoke(Progress);
+            onProgressChanged?.Invoke(Progress);
         }
     }
 
@@ -52,11 +70,15 @@ public class AccumulatorEvent : MonoBehaviour
             {
                 value = targetValue;
             }
-            onValueChanged?.Invoke(Progress);
+
+            onProgressChanged?.Invoke(Progress);
         }
 
-        if (value >= targetValue)
+        if (!completed && value >= targetValue)
         {
+            Log.Message(this, $"Finished accumulating.");
+            
+            completed = true;
             onCompleted?.Invoke();
         }
     }

@@ -28,6 +28,12 @@ public class LookingAtEvent : MonoBehaviour
             return;
         }
 
+        if (playerCamera == null)
+        {
+            Log.Warn(this, "No player camera found.");
+            return;
+        }
+
         float distance = Vector3.Distance(transform.position, playerCamera.position);
         if (distance > distanceLimit)
         {

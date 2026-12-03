@@ -10,7 +10,7 @@ public class CanvasGroupTWiener : TWiener
     {
         if (!obj.TryGetComponent(out CanvasGroup group))
         {
-            Debug.LogWarning($"CanvasGroup TWiener {obj.name} has no CanvasGroup component.");
+            Log.Warn(this, $"{obj.name} Missing CanvasGroup component.");
             return;
         }
 

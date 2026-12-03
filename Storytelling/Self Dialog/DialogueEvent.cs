@@ -18,7 +18,7 @@ public class DialogueEvent : MonoBehaviour
         DialogueManager.Instance.StartDialogue(messages);
         DialogueManager.Instance.OnDialogueCompleted.AddListener(() =>
         {
-            Debug.Log($"DialogueEvent {name} ended.");
+            Log.Message(this, $"Dialog ended.");
             onDialogueCompleted?.Invoke();
         });
     }
