@@ -60,7 +60,7 @@ public class TaskManager : MonoBehaviour
             return;
         }
 
-        Debug.Log($"Completed task {task.name}: {task.Objective}");
+        Log.Message($"Completed task on {task.name}: {task.Objective}");
         task.SetComplete();
         UpdateUI();
 
