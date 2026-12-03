@@ -105,6 +105,11 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
+demotest/
+demotest.meta
+
 # Potentially temporary.
 *.cs.meta
 README.md.meta
+Description.md
+Description.md.meta

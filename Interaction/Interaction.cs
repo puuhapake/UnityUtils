@@ -1,4 +1,5 @@
-﻿using UnityEngine.Events;
+﻿using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 using System;
@@ -17,6 +18,10 @@ public class Interaction
 
     public bool isContinuous;
     public bool canInteract = true;
+
+    [Header("Fail State")]
+    public string failPrompt = string.Empty;
+    [Space] public UnityEvent onInteractFailed = new();
 
     public List<InteractionEvent> events = new();
 
