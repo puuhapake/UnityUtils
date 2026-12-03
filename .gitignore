@@ -111,3 +111,5 @@ demotest.meta
 # Potentially temporary.
 *.cs.meta
 README.md.meta
+Description.md
+Description.md.meta
