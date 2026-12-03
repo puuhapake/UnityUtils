@@ -19,9 +19,7 @@ public class Interactor : MonoBehaviour
     [SerializeField] private InputActionReference defaultInputAction = default;
 
     private readonly StringBuilder sb = new();
-
     private Focusable prevFocus;
-
 
     private void Update()
     {
@@ -51,13 +49,12 @@ public class Interactor : MonoBehaviour
             return;
         }
 
-        bool validOptionExists = false;
-
         sb.Clear();
+        bool validOptionExists = false;
 
         foreach (var option in allOptions)
         {
-            if (!IsValidOption(option, distance, out var action))
+            if (!GetOptionState(option, distance, out var action, out var prompt, out _))
             {
                 continue;
             }
@@ -68,10 +65,7 @@ public class Interactor : MonoBehaviour
 
         if (!validOptionExists)
         {
-            if (interactText != null)
-            {
-                interactText.text = string.Empty;
-            }
+            ClearPrompt();
             return;
         }
 
@@ -82,7 +76,7 @@ public class Interactor : MonoBehaviour
 
         foreach (var option in allOptions)
         {
-            if (!IsValidOption(option, distance, out var _action))
+            if (!GetOptionState(option, distance, out var _action, out _, out var fail))
             {
                 continue;
             }
@@ -92,7 +86,14 @@ public class Interactor : MonoBehaviour
             {
                 if (action.ReadValue<float>() > 0f)
                 {
-                    option.Invoke();
+                    if (fail)
+                    {
+                        option.onInteractFailed?.Invoke();
+                    }
+                    else
+                    {
+                        option.Invoke();
+                    }
                     break;
                 }
             }
@@ -100,7 +101,14 @@ public class Interactor : MonoBehaviour
             {
                 if (action.WasPressedThisFrame())
                 {
-                    option.Invoke();
+                    if (fail)
+                    {
+                        option.onInteractFailed?.Invoke();
+                    }
+                    else
+                    {
+                        option.Invoke();
+                    }
                     break;
                 }
             }
@@ -149,11 +157,14 @@ public class Interactor : MonoBehaviour
         ClearFocus();
     }
 
-    private bool IsValidOption(Interaction option, float distance, out InputActionReference action)
+    private bool GetOptionState(Interaction option, float distance, 
+        out InputActionReference action, out string prompt, out bool failed)
     {
         action = null;
+        prompt = string.Empty;
+        failed = false;
 
-        if (!option.canInteract)
+        if (option.events == null || option.events.Count == 0)
         {
             return false;
         }
@@ -169,7 +180,25 @@ public class Interactor : MonoBehaviour
             return false;
         }
 
-        action = option.action ?? defaultInputAction;
+        if (!option.canInteract)
+        {
+            if (string.IsNullOrEmpty(option.failPrompt))
+            {
+                return false;
+            }
+            prompt = option.failPrompt;
+            failed = true;
+        }
+        else
+        {
+            prompt = option.Prompt();
+            if (string.IsNullOrEmpty(prompt))
+            {
+                return false;
+            }
+        }
+
+        action = option.action != null ? option.action : defaultInputAction;
         return action != null;
     }
 }

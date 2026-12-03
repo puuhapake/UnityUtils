@@ -1,3 +1,6 @@
+#if UNITY_EDITOR
+#else
+
 using UnityEditor;
 using UnityEngine;
 
@@ -112,3 +115,4 @@ public class EDrawer_Interaction : PropertyDrawer
         EditorGUI.EndProperty();
     }
 }
+#endif
