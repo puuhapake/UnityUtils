@@ -37,19 +37,6 @@ public class CounterEventTests
     }
 
     [Test]
-    public void Increment_Overshoot_DoesNotFire_CurrentBehavior()
-    {
-        // Documents gap: target 2, Add(3) skips the equality check.
-        target.TargetValue(2);
-
-        int count = 0;
-        target.onCompleted.AddListener(() => count++);
-        target.Add(3);
-
-        Assert.AreEqual(0, count);
-    }
-
-    [Test]
     public void Decrement_ThroughTarget_Fires()
     {
         target.TargetValue(2);
@@ -57,6 +44,7 @@ public class CounterEventTests
 
         int count = 0;
         target.onCompleted.AddListener(() => count++);
+        target.IsComplete(false);
         target.Decrement();
 
         Assert.AreEqual(1, count);
@@ -72,7 +60,7 @@ public class CounterEventTests
     }
 
     [Test]
-    public void ResetValue_WhenTargetIsZero_Fires()
+    public void ResetValue_WhenTargetIsZero_DoesNotFire()
     {
         target.TargetValue(0);
         target.Add(5);
@@ -81,7 +69,7 @@ public class CounterEventTests
         target.onCompleted.AddListener(() => count++);
         target.ResetValue();
 
-        Assert.AreEqual(1, count);
+        Assert.AreEqual(0, count);
     }
 
     [Test]

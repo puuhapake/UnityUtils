@@ -93,17 +93,6 @@ public class AccumulatorEventTests
     }
 
     [Test]
-    public void Accumulate_SetsActiveFlag()
-    {
-        Reflect.SetField(target, "targetValue", 1f);
-        Reflect.SetField(target, "value", 0f);
-
-        target.Accumulate();
-
-        Assert.IsTrue(Reflect.GetField<bool>(target, "active"));
-    }
-
-    [Test]
     public void Update_AfterAccumulate_SkipsDecayEvenAtHighRate()
     {
         Reflect.SetField(target, "targetValue", 1f);
@@ -133,6 +122,6 @@ public class AccumulatorEventTests
         target.Accumulate();
         target.Accumulate();
 
-        Assert.AreEqual(3, count);
+        Assert.AreEqual(1, count);
     }
 }

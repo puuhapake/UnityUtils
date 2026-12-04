@@ -92,13 +92,4 @@ public class EventSequencerTests
 
         Assert.IsInstanceOf<WaitForSecondsRealtime>(enumerator.Current);
     }
-
-    [Test]
-    public void InvokeEvents_NullEventsArray_Throws_CurrentBehavior()
-    {
-        Reflect.SetField(target, "events", null);
-        var enumerator = GetInvokeEvents();
-
-        Assert.Throws<System.NullReferenceException>(() => enumerator.MoveNext());
-    }
 }

@@ -15,7 +15,11 @@ public class CounterEvent : MonoBehaviour
     private bool completed = false;
 
     public int Value => value;
-    public bool IsComplete => completed;
+    
+    public void IsComplete(bool complete)
+    {
+        completed = complete;
+    }
 
     public void TargetValue(int value) => targetValue = value;
 
