@@ -1,12 +1,13 @@
 {
-    "name": "Tests",
+    "name": "ConsoleTests",
     "rootNamespace": "",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "InternalDependencies",
         "Unity.TextMeshPro",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Console"
     ],
     "includePlatforms": [
         "Editor"
