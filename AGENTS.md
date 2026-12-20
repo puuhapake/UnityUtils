@@ -38,7 +38,7 @@ NOTE: **ALL** committed and proposed changes MUST be reviewed by a human develop
 ## Code styling
 
 - Never change existing code styling on unrelated portions of the code, especially if the functional difference is minimal or non-existent.
-- Comments are forbidden unless strictly necessary. Keep them short and avoid extra styling such as `== SECTION HEADERS ==` and such.
+- Comments are forbidden unless strictly necessary. Keep them short and avoid extra styling such as `== SECTION HEADERS ==` and such. Comments should be on a separate line from the code to avoid whitespace.
 - Prefer early returns to nesting.
 - Naming
   - Prefer simplicity and clarity to brevity
@@ -46,20 +46,18 @@ NOTE: **ALL** committed and proposed changes MUST be reviewed by a human develop
   - Public fields: `PascalCase`
   - Static fields: `CAPITAL_SNAKE`
 
-Write this:
+The convention is true Allman bracing in accordance with VS IDE0011.
+Prefer
 ```
-if (!condition)
+keyword (clause)
 {
-    return;
+    action;
 }
 ```
-
-Not:
+over any of the following
 ```
-if (!condition) return;
-```
-or
-```
-if (!condition)
-    return;
+keyword (clause) action;
+keyword (clause)
+    action;
+keyword (clause) { action; }
 ```
