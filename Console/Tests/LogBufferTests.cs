@@ -93,6 +93,15 @@ public class LogBufferTests
     }
 
     [Test]
+    public void AppendLog_Coalesce_KeepsFirstStackTrace()
+    {
+        buffer.AppendLog("a", "stackTrace1", LogType.Log);
+        buffer.AppendLog("a", "stackTrace2", LogType.Log);
+
+        Assert.AreEqual("stackTrace1", buffer.Entries[0].stackTrace);
+    }
+
+    [Test]
     public void AppendUser_DoesNotCoalesce()
     {
         buffer.AppendUser("hello", LogType.Log);
@@ -106,6 +115,18 @@ public class LogBufferTests
     {
         buffer.AppendUser("hello", LogType.Log);
         Assert.IsTrue(buffer.Entries[0].userSourced);
+    }
+
+    [Test]
+    public void AppendUser_FiresChanged()
+    {
+        buffer.AppendUser("hello", LogType.Log);
+        
+        int count = 0;
+        buffer.Changed += () => count++;
+        buffer.Clear();
+
+        Assert.AreEqual(1, count);
     }
 
     [Test]

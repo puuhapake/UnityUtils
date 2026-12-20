@@ -53,10 +53,15 @@ public class ConsoleCommandTests
     {
         LogAssert.ignoreFailingMessages = false;
 
-        if (componentGo != null) 
+        if (componentGo != null)
+        {
             UnityEngine.Object.DestroyImmediate(componentGo);
-        if (consoleGo != null) 
+        }
+
+        if (consoleGo != null)
+        {
             UnityEngine.Object.DestroyImmediate(consoleGo);
+        }
     }
 
     private void CreateComponent<T>() where T : MonoBehaviour
